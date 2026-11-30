@@ -23,6 +23,9 @@ export * from './model-catalog';
 // Outcome runs (POST /v1/outcomes/{slug}/runs, GET /v1/outcomes/runs/{id}[/assets|/workspace|/events|/invocations/{invocationId}], POST /v1/outcomes/runs/{id}/commands, GET /v1/outcomes/{slug}/runs)
 export * from './outcomes';
 
+// Files (POST /v1/files, GET /v1/files/{id}[/download])
+export * from './files';
+
 // Capability types
 export * as Capabilities from './capabilities';
 export * from './capabilities/contextual-rerank';
