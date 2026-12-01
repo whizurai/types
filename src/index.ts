@@ -26,6 +26,9 @@ export * from './outcomes';
 // Files (POST /v1/files, GET /v1/files/{id}[/download])
 export * from './files';
 
+// Automations (/v1/automations)
+export * from './automations';
+
 // Capability types
 export * as Capabilities from './capabilities';
 export * from './capabilities/contextual-rerank';
