@@ -4,6 +4,8 @@
  *   POST /v1/outcomes/{slug}/runs        → RunOutcomeResponse (202 new, 200 idempotent replay)
  *   GET  /v1/outcomes/runs/{id}          → GetOutcomeRunResponse
  *   GET  /v1/outcomes/runs/{id}/assets   → OutcomeRunAssetsResponse
+ *   GET  /v1/outcomes/runs/{id}/results  → { results: OutcomeRunResult[] }
+ *   POST /v1/outcomes/runs/{id}/results/{key}/save → SavedOutcomeResult (201 new, 200 already an asset)
  *   GET  /v1/outcomes/{slug}/runs        → ListOutcomeRunsResponse
  *
  * Interactive item runs (an outcome with `outputDefaults.interactive`; platform doc
@@ -76,6 +78,8 @@ export interface RunOutcomeResponse {
 /** `outcomeRun` of `GET /v1/outcomes/runs/{id}`. */
 export interface OutcomeRun {
   id: string;
+  /** The app the run belongs to; null when it was started with none. */
+  appId?: string | null;
   /** True for an interactive item run; read `GET /v1/outcomes/runs/{id}/workspace` for its state. */
   interactive?: boolean;
   status: OutcomeRunStatus;
@@ -115,6 +119,25 @@ export interface OutcomeRunAsset {
 
 export interface OutcomeRunAssetsResponse {
   assets: OutcomeRunAsset[];
+}
+
+/** One result of a successful run (`GET /v1/outcomes/runs/{id}/results`). */
+export interface OutcomeRunResult {
+  key: string;
+  label: string;
+  kind: 'text' | 'json' | 'image' | 'video' | 'audio' | 'file';
+  value: unknown;
+  /** The author saves this output to Assets on every run. */
+  autoSave: boolean;
+  /** The asset this result already is, or null. */
+  artifactId: string | null;
+}
+
+/** Answer of `POST /v1/outcomes/runs/{id}/results/{key}/save`; repeats return the same `artifactId`. */
+export interface SavedOutcomeResult {
+  artifactId: string;
+  appId: string;
+  created: boolean;
 }
 
 /** One row of `GET /v1/outcomes/{slug}/runs` (newest first). */
