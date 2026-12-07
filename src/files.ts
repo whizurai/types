@@ -13,3 +13,8 @@ export interface StoredFile {
 export interface StoredFileResponse {
   file: StoredFile;
 }
+
+/** Verified private processing storage for the API key's application. A non-ready backend fails with 409/503. */
+export interface PrivateStoragePolicy {
+  storage: { access: 'private-signed-v1'; ready: true; grantSeconds: number };
+}
