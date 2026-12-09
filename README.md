@@ -107,12 +107,14 @@ block: attribution is `provider` and `model`.
 
 ## Speech synthesis
 
-`@whizurai/types/capabilities` exports the `speech:synthesize@v1` shapes
+`@whizurai/types/capabilities` exports the `speech:synthesize@v3` shapes
 (`SPEECH_SYNTHESIZE`, `SpeechSynthesizeInput`, `SpeechSynthesizeResult`,
 `SpeechEngine`). Engines: `kokoro` (preset `voice`, `speed`), `chatterbox`
-(optional `referenceAudioArtifactId`, `exaggeration`, `cfgWeight`) and
+(optional `referenceAudioArtifactId`, `exaggeration`, `cfgWeight`),
 `qwen3-tts` (`referenceAudioArtifactId` **and** `referenceText` required; no
-other engine option). The platform refuses an option the engine does not take
+other engine option) and `qwen3-tts-design` (`voiceDescription` required: a
+voice made from words, no recording; the result's `servedVoice` is
+`designed`). The platform refuses an option the engine does not take
 (`invalid_option`). The result reports `referenceAudioSha256` /
 `referenceTextSha256` for the reference the worker actually used (`null` when
 none; never `null` for `qwen3-tts`).
