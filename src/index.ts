@@ -26,6 +26,9 @@ export * from './outcomes';
 // Files (POST /v1/files, GET /v1/files/{id}[/download])
 export * from './files';
 
+// Speech references (POST /v1/speech/references)
+export * from './speech';
+
 // Automations (/v1/automations)
 export * from './automations';
 
