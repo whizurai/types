@@ -109,17 +109,21 @@ block: attribution is `provider` and `model`.
 
 ## Speech synthesis
 
-`@whizurai/types/capabilities` exports the `speech:synthesize@v3` shapes
+`@whizurai/types/capabilities` exports the `speech:synthesize@v4` shapes
 (`SPEECH_SYNTHESIZE`, `SpeechSynthesizeInput`, `SpeechSynthesizeResult`,
 `SpeechEngine`). Engines: `kokoro` (preset `voice`, `speed`), `chatterbox`
 (optional `referenceAudioArtifactId`, `exaggeration`, `cfgWeight`),
 `qwen3-tts` (`referenceAudioArtifactId` **and** `referenceText` required; no
-other engine option) and `qwen3-tts-design` (`voiceDescription` required: a
+other engine option), `qwen3-tts-design` (`voiceDescription` required: a
 voice made from words, no recording; the result's `servedVoice` is
-`designed`). The platform refuses an option the engine does not take
-(`invalid_option`). The result reports `referenceAudioSha256` /
-`referenceTextSha256` for the reference the worker actually used (`null` when
-none; never `null` for `qwen3-tts`).
+`designed`) and `chatterbox-vc` (speech to speech:
+`performanceAudioArtifactId` **and** `referenceAudioArtifactId` required; the
+recorded performance is re-spoken in the reference's voice, `text` is the
+words of the performance, and the result carries the `perth` watermark). The
+platform refuses an option the engine does not take (`invalid_option`). The
+result reports `referenceAudioSha256` / `referenceTextSha256` for the
+reference the worker actually used (`null` when none; the audio hash is never
+`null` for `qwen3-tts` or `chatterbox-vc`).
 
 The root module exports the shapes of `POST /v1/speech/references`, which
 registers a recording as an Artifact to send as `referenceAudioArtifactId`:
