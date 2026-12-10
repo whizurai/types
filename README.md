@@ -19,7 +19,9 @@ const platform: SocialScrapePlatform = SocialScrapePlatform.TIKTOK;
 ## Outcome runs
 
 Running a published outcome by slug: `RunOutcomeRequest` / `RunOutcomeResponse`
-(`POST /v1/outcomes/{slug}/runs`, 202 new or 200 idempotent replay), `OutcomeRun`
+(`POST /v1/outcomes/{slug}/runs`, 202 new or 200 idempotent replay), `QuoteOutcomeRequest` /
+`QuoteOutcomeResponse` (`POST /v1/outcomes/{slug}/quote`: the `OutcomeRunQuote` a run with these
+inputs would hold from the balance and whether it would start now; starts nothing), `OutcomeRun`
 (`GET /v1/outcomes/runs/{id}`), `OutcomeRunAsset` (`GET /v1/outcomes/runs/{id}/assets`)
 and `ListOutcomeRunsResponse` (`GET /v1/outcomes/{slug}/runs`), in `@whizurai/types/outcomes`
 (also re-exported from the root). Poll until the status is in `TERMINAL_OUTCOME_RUN_STATUSES`
