@@ -119,6 +119,12 @@ voice made from words, no recording; the result's `servedVoice` is
 `referenceTextSha256` for the reference the worker actually used (`null` when
 none; never `null` for `qwen3-tts`).
 
+The root module exports the shapes of `POST /v1/speech/references`, which
+registers a recording as an Artifact to send as `referenceAudioArtifactId`:
+`SpeechReference`, `SpeechReferenceResponse` and the bounds a recording must
+meet (`SPEECH_REFERENCE_MIN_MS`, `SPEECH_REFERENCE_MAX_MS`,
+`SPEECH_REFERENCE_MAX_BYTES`, `SPEECH_REFERENCE_NAME_MAX`).
+
 ## Image generation
 
 `@whizurai/types/capabilities` exports the `image:generate@v4` input
