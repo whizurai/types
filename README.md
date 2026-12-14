@@ -47,7 +47,7 @@ against it. Platform doc: `whizai-platform/docs/api/video-routes.md`.
 
 ## Model catalogue
 
-`GET /v1/model-router/catalog` (optional `?operation=image_generate|image_edit`) returns a
+`GET /v1/model-router/catalog` (optional `?operation=image_generate|image_edit|text`) returns a
 `ModelCatalog` (`@whizurai/types/model-catalog`, also re-exported from the root): per operation,
 its `default` and every model a caller may pass as `model`, each with `lifecycle`, `reach`
 (`automatic` may be the default, `explicit` runs only when named), `quality` and a dated
