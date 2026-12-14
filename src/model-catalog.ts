@@ -9,8 +9,8 @@
  * `image:edit`), so a model listed here is one a run accepts.
  */
 
-/** Operations the catalogue covers. Text and vision join when their capabilities take a `model`. */
-export type CatalogOperation = 'image_generate' | 'image_edit';
+/** Operations the catalogue covers. Vision joins when its capabilities take a `model`. */
+export type CatalogOperation = 'image_generate' | 'image_edit' | 'text';
 
 /** Retired models are absent from the catalogue; naming one is refused with `model_not_available`. */
 export type CatalogLifecycle = 'validated' | 'candidate';
