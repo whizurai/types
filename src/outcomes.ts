@@ -45,6 +45,11 @@ export interface RunOutcomeRequest {
   appId?: string;
   /** Variant slug; omitted runs the default variant. */
   variant?: string;
+  /**
+   * An exact published version label, such as `v3`; omitted runs the latest published
+   * version. A version that was never published is 404 OUTCOME_VERSION_NOT_FOUND.
+   */
+  outcomeVersion?: string;
   /** 1–255 chars. The same key with the same inputs replays the run (200); with other inputs, 409 IDEMPOTENCY_CONFLICT. */
   idempotencyKey?: string;
   customerId?: string;
@@ -86,6 +91,8 @@ export interface QuoteOutcomeRequest {
   appId?: string;
   /** Variant slug; omitted quotes the default variant. */
   variant?: string;
+  /** An exact published version label, such as `v3`; omitted quotes the latest published version. */
+  outcomeVersion?: string;
   /** Keyed by the outcome's unlocked `fieldKey`s; may be incomplete. */
   inputs?: Record<string, unknown>;
 }
@@ -109,6 +116,8 @@ export interface OutcomeQuoteRefusal {
  * The run is charged only what it uses; the hold is released when it ends.
  */
 export interface OutcomeRunQuote {
+  /** The published version that was priced: the one asked for, or the latest. */
+  outcomeVersion: string;
   /** What the run would hold, in ACU (one credit is one ACU). */
   estimatedACU: number;
   source: OutcomeQuoteSource;
