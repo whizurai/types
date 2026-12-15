@@ -37,6 +37,14 @@ one attempt with `InteractiveInvocationDetail` (`GET …/invocations/{invocation
 with `OutcomeRunEventsResponse` (`GET …/events`). Platform doc:
 `whizai-platform/docs/interactive-outcome-runs.md`.
 
+Revising a finished interactive run: `OutcomeRunRevisionResponse` (`POST /v1/outcomes/runs/{id}/revisions`)
+is the linked revision run, which starts from what the finished run chose and starts no work.
+`ReviseCommand` (`action: 'revise'`, a list of `RevisionEdit`) previews or applies several edits as one
+step, and `RevisionPlan` is what it returns: what is made again, what is kept, and the estimate.
+`OutcomeRun` carries `revisionOfRunId`, `revisions` and `revisable`. `InteractiveWorkspace.plan` and
+`.assembly` are `null` for a definition that declares its items and returns named `results`
+(`InteractiveResultView`). Platform doc: `whizai-platform/docs/outcome-run-revisions.md`.
+
 ## Video route table
 
 `GET /v1/model-router/video-routes` returns a `VideoRouteTable`
