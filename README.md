@@ -28,6 +28,10 @@ Authoring an outcome: `CreateOutcomeDraftRequest` / `UpdateOutcomeDraftRequest` 
 (with its `revision`), `OutcomeDraftValidation` (`POST /v1/outcome-drafts/{id}/validate`) and
 `PublishedOutcomeVersion` (`POST /v1/outcome-drafts/{id}/publish`).
 
+A draft from a description: `GenerateOutcomeDraftRequest` / `GenerateOutcomeDraftResponse`
+(`POST /v1/outcome-drafts/generate`, which starts an operation and returns its id) and
+`OutcomeOperation` (`GET /v1/operations/{id}`; `result.draft` once it `succeeded`).
+
 Running a published outcome by slug: `RunOutcomeRequest` / `RunOutcomeResponse`
 (`POST /v1/outcomes/{slug}/runs`, 202 new or 200 idempotent replay), `QuoteOutcomeRequest` /
 `QuoteOutcomeResponse` (`POST /v1/outcomes/{slug}/quote`: the `OutcomeRunQuote` a run with these
