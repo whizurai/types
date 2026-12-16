@@ -28,6 +28,9 @@ Authoring an outcome: `CreateOutcomeDraftRequest` / `UpdateOutcomeDraftRequest` 
 (with its `revision`), `OutcomeDraftValidation` (`POST /v1/outcome-drafts/{id}/validate`) and
 `PublishedOutcomeVersion` (`POST /v1/outcome-drafts/{id}/publish`).
 
+What a finished run delivered: `OutcomeOutputContract` on `OutcomeRun.outputContract`
+(`satisfied`, `partial` with `missing`, `unsatisfied` or `undeclared`).
+
 A draft from a description: `GenerateOutcomeDraftRequest` / `GenerateOutcomeDraftResponse`
 (`POST /v1/outcome-drafts/generate`, which starts an operation and returns its id) and
 `OutcomeOperation` (`GET /v1/operations/{id}`; `result.draft` once it `succeeded`).
