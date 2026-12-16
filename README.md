@@ -23,6 +23,11 @@ rows are `OutcomeSummary`), `GetOutcomeResponse` (`GET /v1/outcomes/{slug}` and
 `/versions/{version}`: an `OutcomeDetail` with the `OutcomeInputs` a run takes and the results
 it returns) and `ListOutcomeVersionsResponse` (`GET /v1/outcomes/{slug}/versions`).
 
+Authoring an outcome: `CreateOutcomeDraftRequest` / `UpdateOutcomeDraftRequest` (an
+`OutcomeComposition` of steps, fields and results; `expectedRevision` on a change), `OutcomeDraft`
+(with its `revision`), `OutcomeDraftValidation` (`POST /v1/outcome-drafts/{id}/validate`) and
+`PublishedOutcomeVersion` (`POST /v1/outcome-drafts/{id}/publish`).
+
 Running a published outcome by slug: `RunOutcomeRequest` / `RunOutcomeResponse`
 (`POST /v1/outcomes/{slug}/runs`, 202 new or 200 idempotent replay), `QuoteOutcomeRequest` /
 `QuoteOutcomeResponse` (`POST /v1/outcomes/{slug}/quote`: the `OutcomeRunQuote` a run with these
