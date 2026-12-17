@@ -20,6 +20,9 @@ export * from './video-routes';
 // Model catalogue (GET /v1/model-router/catalog)
 export * from './model-catalog';
 
+// Provider catalogue (GET /v1/model-router/provider-catalog)
+export * from './provider-catalog';
+
 // Outcome runs (POST /v1/outcomes/{slug}/runs, GET /v1/outcomes/runs/{id}[/assets|/workspace|/events|/invocations/{invocationId}], POST /v1/outcomes/runs/{id}/commands, GET /v1/outcomes/{slug}/runs)
 export * from './outcomes';
 
