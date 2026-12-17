@@ -1,6 +1,6 @@
 {
   "name": "@whizurai/types",
-  "version": "1.32.0",
+  "version": "1.33.0",
   "description": "TypeScript type definitions for Whizurai Platform APIs",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -29,6 +29,11 @@
       "types": "./dist/model-catalog.d.ts",
       "import": "./dist/model-catalog.js",
       "require": "./dist/model-catalog.js"
+    },
+    "./provider-catalog": {
+      "types": "./dist/provider-catalog.d.ts",
+      "import": "./dist/provider-catalog.js",
+      "require": "./dist/provider-catalog.js"
     },
     "./outcomes": {
       "types": "./dist/outcomes.d.ts",

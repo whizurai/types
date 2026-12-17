@@ -78,6 +78,16 @@ its `default` and every model a caller may pass as `model`, each with `lifecycle
 (`automatic` may be the default, `explicit` runs only when named), `quality` and a dated
 `price`. Retired models are absent. Platform doc: `whizai-platform/docs/model-catalog.md`.
 
+## Provider catalogue
+
+`GET /v1/model-router/provider-catalog` (optional `?useCase=`, `host=`, `status=`) returns a
+`ProviderCatalog` (`@whizurai/types/provider-catalog`, also re-exported from the root): every
+kie.ai and Wivy model WhizAI synced from the providers' own lists, with its `status`
+(`candidate` runs only when named, `validated` may be routed to), `useCases`
+(`talking-picture`, `image-to-video`, `text-to-video`, `text-to-image`, `image-edit`), and per
+mode its input `fields` and published `prices`. Without `status`, only runnable models are listed.
+Platform doc: `whizai-platform/docs/provider-catalog.md`.
+
 ## Text generation and image description (gateway)
 
 Wire types for the api-gateway's synchronous `POST /v1/generate/text` and
