@@ -239,3 +239,36 @@ export interface AudioTranscriptionPending {
   jobId: string;
   state: string;
 }
+
+// =============================================================================
+// AUDIO EVENTS — POST /v1/audio/events
+// =============================================================================
+
+/** Wire request body of `POST /v1/audio/events` (model-router). */
+export interface AudioEventsRequest {
+  /** Base64-encoded audio (a `data:` URL is accepted). */
+  file: string;
+  /** `timeoutMs`: stop when the caller does. */
+  metadata?: Record<string, unknown>;
+}
+
+export interface AudioEvent {
+  /** The only kind today. */
+  kind: 'laughter';
+  /** Seconds from the start of the recording. */
+  start: number;
+  /** Seconds. */
+  end: number;
+  /** 0..1: the peak within the event. */
+  confidence: number;
+}
+
+/** `200` body. No laughs is an empty `events`, never an error. */
+export interface AudioEventsResponse {
+  events: AudioEvent[];
+  /** Length of the recording in seconds. */
+  duration: number;
+  provider: string;
+  model: string;
+  processing_seconds?: number | null;
+}

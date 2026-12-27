@@ -142,6 +142,11 @@ module: `AudioTranscriptionRequest` (exactly one of `file`, `file_url`,
 `TranscriptionSegment` and `TranscriptionResponseFormat`. There is no `whizai`
 block: attribution is `provider` and `model`.
 
+## Audio events
+
+`AudioEventsRequest`, `AudioEventsResponse` and `AudioEvent` are the shapes of
+`POST /v1/audio/events` (model-router): when the audience laughed in one recording, in seconds.
+
 ## Speech synthesis
 
 `@whizurai/types/capabilities` exports the `speech:synthesize@v4` shapes
